@@ -19,7 +19,7 @@ python3 build_rules.py   # 拉取最新 catalog.json 重新生成
 git add -A && git commit -m "update rules" && git push
 ```
 
-## 软路由引用（gh-proxy 中转，示例仓库 jinzibo/xxx）
+## 软路由引用（jsDelivr CDN，备选 gh-proxy）
 
 ```yaml
 rule-providers:
@@ -28,17 +28,21 @@ rule-providers:
     behavior: domain
     format: text
     interval: 86400
-    url: "https://gh-proxy.com/raw.githubusercontent.com/<你的账号>/<仓库名>/main/xiaobaogao-A.txt"
+    url: "https://cdn.jsdelivr.net/gh/jinzibo/xiaobaogao-rules@main/xiaobaogao-A.txt"
   xiaobaogao-B:
     type: http
     behavior: domain
     format: text
     interval: 86400
-    url: "https://gh-proxy.com/raw.githubusercontent.com/<你的账号>/<仓库名>/main/xiaobaogao-B.txt"
+    url: "https://cdn.jsdelivr.net/gh/jinzibo/xiaobaogao-rules@main/xiaobaogao-B.txt"
 
 rules:
   - RULE-SET,xiaobaogao-A,广告拦截
   - RULE-SET,xiaobaogao-B,广告拦截
 ```
+
+jsDelivr 不通时可换中转：
+- `https://gh-proxy.com/raw.githubusercontent.com/jinzibo/xiaobaogao-rules/main/xiaobaogao-A.txt`
+- `https://fastly.jsdelivr.net/gh/jinzibo/xiaobaogao-rules@main/xiaobaogao-A.txt`
 
 > 项目官方名单是带 Ed25519 签名的结构化 JSON，mihomo 不能直接读取，必须经 `build_rules.py` 转成纯域名列表。
